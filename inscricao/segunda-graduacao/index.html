@@ -68,6 +68,7 @@
     <fieldset class="etapa" data-etapa="2">
       <legend>Dados pessoais</legend>
       <p class="sub">Escreva igual ao seu documento. Esses dados vão para o seu certificado.</p>
+      <label class="aceite caixa-exterior"><input type="checkbox" name="exterior" value="Sim"> <span>Sou estrangeiro(a) ou moro fora do Brasil</span></label>
       <div class="grade-campos">
         <div class="campo largo"><label for="f-nome">Nome completo</label>
       <input id="f-nome" name="nome" type="text" required autocomplete="name" placeholder="Seu nome completo"><span class="erro">Informe nome e sobrenome.</span></div>
@@ -83,7 +84,7 @@
       <select id="f-estado_civil" name="estado_civil" required><option value="">Selecione…</option><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option><option>Separado(a)</option><option>Viúvo(a)</option></select><span class="erro">Escolha uma opção.</span></div>
         <div class="campo "><label for="f-etnia">Cor/raça</label>
       <select id="f-etnia" name="etnia" required><option value="">Selecione…</option><option>Branca</option><option>Preta</option><option>Parda</option><option>Amarela</option><option>Indígena</option><option>Prefiro não declarar</option></select><span class="erro">Escolha uma opção.</span></div>
-        <div class="campo "><label for="f-nacionalidade">Nacionalidade</label>
+        <div class="campo so-exterior oculto"><label for="f-nacionalidade">Nacionalidade</label>
       <select id="f-nacionalidade" name="nacionalidade" required><option value="">Selecione…</option><option selected>Brasileira</option><option>Estrangeira</option></select><span class="erro">Escolha uma opção.</span></div>
         <div class="campo "><label for="f-cidade_nascimento">Cidade onde nasceu</label>
       <input id="f-cidade_nascimento" name="cidade_nascimento" type="text" required placeholder="Ex.: São Francisco de Assis"><span class="erro">Campo obrigatório.</span></div>
@@ -105,7 +106,7 @@
     <fieldset class="etapa" data-etapa="3">
       <legend>Contato e endereço</legend>
       <div class="grade-campos">
-        <div class="campo "><label for="f-pais">País onde você mora</label>
+        <div class="campo so-exterior oculto"><label for="f-pais">País onde você mora</label>
       <select id="f-pais" name="pais" required><option value="">Selecione…</option><option selected>Brasil</option><option>Portugal</option><option>Estados Unidos</option><option>Japão</option><option>Reino Unido</option><option>Espanha</option><option>Itália</option><option>Alemanha</option><option>Irlanda</option><option>França</option><option>Suíça</option><option>Bélgica</option><option>Países Baixos</option><option>Canadá</option><option>Austrália</option><option>Argentina</option><option>Paraguai</option><option>Uruguai</option><option>Chile</option><option>Bolívia</option><option>Angola</option><option>Moçambique</option><option>Outro país</option></select><span class="erro">Escolha uma opção.</span></div>
         <div class="campo so-outro-pais oculto"><label for="f-pais_outro">Qual país?</label>
       <input id="f-pais_outro" name="pais_outro" type="text" required placeholder="Nome do país"><span class="erro">Campo obrigatório.</span></div>

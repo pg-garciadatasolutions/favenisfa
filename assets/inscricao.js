@@ -23,8 +23,9 @@
     for (var j = 0; j < modelo.length && i < d.length; j++) saida += modelo[j] === "9" ? d[i++] : modelo[j];
     return saida;
   }
+  function exteriorMarcado() { var c = $("[name=exterior]", form); return !!(c && c.checked); }
   function mascaraTel(v) {
-    if (/^\s*\+/.test(v)) return "+" + digitos(v).slice(0, 15); // número de outro país: + código do país
+    if (exteriorMarcado() && /^\s*\+/.test(v)) return "+" + digitos(v).slice(0, 15); // número de outro país: + código do país
     var d = digitos(v).slice(0, 11);
     return d.length > 10 ? mascara(d, "(99) 99999-9999") : mascara(d, "(99) 9999-9999");
   }
@@ -66,7 +67,7 @@
     if (el.hasAttribute("data-data")) { var d = lerData(v); return !!d && idade(d) >= 12 && idade(d) <= 100; }
     if (el.hasAttribute("data-cep")) return digitos(v).length === 8;
     if (el.hasAttribute("data-ano")) return /^(19[4-9]\d|20\d\d)$/.test(v) && +v <= new Date().getFullYear() + 6;
-    if (el.type === "tel") return /^\s*\+/.test(v) ? digitos(v).length >= 8 && digitos(v).length <= 15 : digitos(v).length >= 10;
+    if (el.type === "tel") return exteriorMarcado() && /^\s*\+/.test(v) ? digitos(v).length >= 8 && digitos(v).length <= 15 : digitos(v).length >= 10;
     if (el.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
     if (el.name === "nome" || el.name === "resp_nome") return v.split(/\s+/).length >= 2;
     return true;
@@ -201,6 +202,25 @@
   nacionalidade.addEventListener("change", atualizarNacionalidade);
   pais.addEventListener("change", atualizarPais);
 
+  // por padrão o aluno é brasileiro e mora no Brasil; as opções do exterior só aparecem com a caixa marcada
+  var exterior = $("[name=exterior]", form);
+  function atualizarExterior(mudou) {
+    var ext = exterior.checked;
+    mostrar(".so-exterior", ext);
+    if (!ext) { nacionalidade.value = "Brasileira"; pais.value = "Brasil"; }
+    else if (mudou && pais.value === "Brasil") pais.value = ""; // obriga a escolher o país
+    $$("input[type=tel]", form).forEach(function (i) {
+      var campo = i.parentNode, dica = campo.querySelector(".dica"), erro = campo.querySelector(".erro");
+      if (dica) dica.classList.toggle("oculto", !ext);
+      if (erro) erro.textContent = ext ? "Informe o número com DDD. Fora do Brasil, comece com + e o código do país."
+                                       : "Informe o celular com DDD.";
+      if (!ext && /^\s*\+/.test(i.value)) i.value = mascaraTel(i.value);
+    });
+    atualizarNacionalidade();
+    atualizarPais();
+  }
+  exterior.addEventListener("change", function () { atualizarExterior(true); });
+
   var blocoResp = $(".bloco-responsavel");
   function atualizarResponsavel() {
     var d = lerData($("[name=nascimento]", form).value);
@@ -264,12 +284,12 @@
         var el = $("[name=" + k + "]", form);
         if (el === parcelas) atualizarParcelas(); // as opções dependem da forma de pagamento
         if (el && d[k] && el.type !== "checkbox") el.value = d[k];
+        if (el && el.name === "exterior") el.checked = d[k] === "Sim";
       });
     } catch (e) { apagar(CHAVE_RASCUNHO); }
   })();
   atualizarNecessidade();
-  atualizarNacionalidade();
-  atualizarPais();
+  atualizarExterior(false);
   form.addEventListener("change", salvarRascunho);
   window.addEventListener("pagehide", function () { if (!form.hidden) salvarRascunho(); });
   form.addEventListener("input", function () { clearTimeout(form._t); form._t = setTimeout(salvarRascunho, 400); });
@@ -351,6 +371,8 @@
     if (necessidade.value !== "Sim") d.necessidade_qual = "";
     // campos escondidos (ex.: CEP de quem mora fora) não vão para a planilha
     $$(".oculto [name]", form).forEach(function (el) { d[el.name] = ""; });
+    if (!exterior.checked) { d.nacionalidade = "Brasileira"; d.pais = "Brasil"; }
+    delete d.exterior;
     // a planilha não tem colunas próprias para o exterior: os dados vão nas colunas que já existem
     if (d.pais && d.pais !== "Brasil") {
       var paisNome = d.pais === "Outro país" ? d.pais_outro : d.pais;

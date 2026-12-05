@@ -103,3 +103,4 @@
 
 /* campos que dependem do país / nacionalidade */
 .oculto { display: none !important; }
+.caixa-exterior { margin: 0 0 18px; padding: 12px 14px; border: 1px dashed #c9d3cc; border-radius: 10px; background: #f7faf8; }
