@@ -92,6 +92,7 @@
 
   /* ---------- Formulários de captação ---------- */
   function mascaraTelefone(v) {
+    if (/^\s*\+/.test(v)) return "+" + v.replace(/\D/g, "").slice(0, 15); // número de outro país
     v = v.replace(/\D/g, "").slice(0, 11);
     if (v.length > 10) return v.replace(/(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3");
     if (v.length > 6) return v.replace(/(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3");
@@ -106,7 +107,7 @@
     var ok = true;
     $$("[required]", form).forEach(function (el) {
       var campo = el.closest(".campo"), valido = !!el.value.trim();
-      if (el.type === "tel") valido = el.value.replace(/\D/g, "").length >= 10;
+      if (el.type === "tel") valido = /^\s*\+/.test(el.value) ? el.value.replace(/\D/g, "").length >= 8 : el.value.replace(/\D/g, "").length >= 10;
       if (el.type === "email" && el.value) valido = /.+@.+\..+/.test(el.value);
       campo && campo.classList.toggle("invalido", !valido);
       if (!valido) ok = false;

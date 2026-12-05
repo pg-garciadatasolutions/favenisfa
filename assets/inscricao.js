@@ -24,6 +24,7 @@
     return saida;
   }
   function mascaraTel(v) {
+    if (/^\s*\+/.test(v)) return "+" + digitos(v).slice(0, 15); // número de outro país: + código do país
     var d = digitos(v).slice(0, 11);
     return d.length > 10 ? mascara(d, "(99) 99999-9999") : mascara(d, "(99) 9999-9999");
   }
@@ -65,7 +66,7 @@
     if (el.hasAttribute("data-data")) { var d = lerData(v); return !!d && idade(d) >= 12 && idade(d) <= 100; }
     if (el.hasAttribute("data-cep")) return digitos(v).length === 8;
     if (el.hasAttribute("data-ano")) return /^(19[4-9]\d|20\d\d)$/.test(v) && +v <= new Date().getFullYear() + 6;
-    if (el.type === "tel") return digitos(v).length >= 10;
+    if (el.type === "tel") return /^\s*\+/.test(v) ? digitos(v).length >= 8 && digitos(v).length <= 15 : digitos(v).length >= 10;
     if (el.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
     if (el.name === "nome" || el.name === "resp_nome") return v.split(/\s+/).length >= 2;
     return true;
@@ -178,6 +179,28 @@
   function atualizarNecessidade() { blocoQual.classList.toggle("visivel", necessidade.value === "Sim"); }
   necessidade.addEventListener("change", atualizarNecessidade);
 
+  /* ---------- Estrangeiros e brasileiros que moram fora do Brasil ---------- */
+  var nacionalidade = $("[name=nacionalidade]", form), pais = $("[name=pais]", form), cpfEl = $("[name=cpf]", form);
+  function mostrar(sel, sim) { $$(sel, form).forEach(function (el) { el.classList.toggle("oculto", !sim); }); }
+  function atualizarNacionalidade() {
+    var ext = nacionalidade.value === "Estrangeira";
+    mostrar(".so-br-nasc", !ext);
+    mostrar(".so-ext-nasc", ext);
+    cpfEl.required = !ext; // estrangeiro pode não ter CPF; se preencher, o CPF ainda é conferido
+    var dicaCpf = cpfEl.parentNode.querySelector(".dica");
+    if (dicaCpf) dicaCpf.classList.toggle("oculto", !ext);
+    var rotuloRg = $('label[for="f-rg"]');
+    if (rotuloRg) rotuloRg.childNodes[0].textContent = ext ? "Passaporte ou RNE/CRNM" : "RG";
+  }
+  function atualizarPais() {
+    var fora = pais.value !== "Brasil";
+    mostrar(".so-br-end", !fora);
+    mostrar(".so-ext-end", fora);
+    mostrar(".so-outro-pais", pais.value === "Outro país");
+  }
+  nacionalidade.addEventListener("change", atualizarNacionalidade);
+  pais.addEventListener("change", atualizarPais);
+
   var blocoResp = $(".bloco-responsavel");
   function atualizarResponsavel() {
     var d = lerData($("[name=nascimento]", form).value);
@@ -245,6 +268,8 @@
     } catch (e) { apagar(CHAVE_RASCUNHO); }
   })();
   atualizarNecessidade();
+  atualizarNacionalidade();
+  atualizarPais();
   form.addEventListener("change", salvarRascunho);
   window.addEventListener("pagehide", function () { if (!form.hidden) salvarRascunho(); });
   form.addEventListener("input", function () { clearTimeout(form._t); form._t = setTimeout(salvarRascunho, 400); });
@@ -253,8 +278,9 @@
   var GRUPOS = [
     ["Curso", ["curso", "curso_info", "formacao_nivel", "formacao_curso", "formacao_concluido", "formacao_ano", "formacao_instituicao"]],
     ["Dados pessoais", ["nome", "cpf", "rg", "nascimento", "sexo", "estado_civil", "etnia", "nacionalidade", "cidade_nascimento",
-      "uf_nascimento", "nome_mae", "nome_pai", "necessidade_especial", "necessidade_qual"]],
-    ["Contato e endereço", ["celular", "email", "cep", "endereco", "numero", "complemento", "bairro", "cidade", "uf"]],
+      "uf_nascimento", "pais_nascimento", "nome_mae", "nome_pai", "necessidade_especial", "necessidade_qual"]],
+    ["Contato e endereço", ["pais", "pais_outro", "celular", "email", "cep", "codigo_postal", "endereco", "numero", "complemento", "bairro",
+      "cidade", "uf", "estado_provincia"]],
     ["Responsável", ["resp_nome", "resp_cpf", "resp_parentesco", "resp_celular"]]
   ];
   var ROTULOS = { curso: "Curso", curso_info: "Detalhes", formacao_nivel: "Formação", formacao_curso: "Curso anterior" };
@@ -268,7 +294,7 @@
     GRUPOS.forEach(function (g) {
       var linhas = g[1].filter(function (k) {
         var el = $("[name=" + k + "]", form);
-        var oculto = el && (el.closest(".se-necessidade:not(.visivel)") || el.closest(".bloco-responsavel[hidden]"));
+        var oculto = el && (el.closest(".se-necessidade:not(.visivel)") || el.closest(".bloco-responsavel[hidden]") || el.closest(".oculto"));
         return d[k] && el && !oculto && !(k === "formacao_curso" && d[k] === "Ensino Médio");
       }).map(function (k) { return "<dt>" + escapar(rotulo(k)) + "</dt><dd>" + escapar(d[k]) + "</dd>"; });
       if (linhas.length) html += "<h4>" + g[0] + "</h4><dl>" + linhas.join("") + "</dl>";
@@ -323,6 +349,20 @@
     delete d.site_url;
     if (blocoResp.hidden) ["resp_nome", "resp_cpf", "resp_parentesco", "resp_celular"].forEach(function (k) { d[k] = ""; });
     if (necessidade.value !== "Sim") d.necessidade_qual = "";
+    // campos escondidos (ex.: CEP de quem mora fora) não vão para a planilha
+    $$(".oculto [name]", form).forEach(function (el) { d[el.name] = ""; });
+    // a planilha não tem colunas próprias para o exterior: os dados vão nas colunas que já existem
+    if (d.pais && d.pais !== "Brasil") {
+      var paisNome = d.pais === "Outro país" ? d.pais_outro : d.pais;
+      d.uf = "Exterior";
+      d.cidade = d.cidade + " (" + paisNome + ")";
+      if (d.estado_provincia) d.bairro = d.estado_provincia;
+      if (d.codigo_postal) d.cep = d.codigo_postal;
+    }
+    if (d.nacionalidade === "Estrangeira") {
+      d.uf_nascimento = "Exterior";
+      d.cidade_nascimento = d.cidade_nascimento + " (" + d.pais_nascimento + ")";
+    }
     d.pagina = location.pathname + location.search;
 
     btEnviar.disabled = true;

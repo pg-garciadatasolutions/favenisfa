@@ -100,3 +100,6 @@
   .resumo dl { grid-template-columns: 1fr; gap: 0; }
   .resumo dd { margin-bottom: 6px; }
 }
+
+/* campos que dependem do país / nacionalidade */
+.oculto { display: none !important; }

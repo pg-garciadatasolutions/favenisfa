@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261130f">
-<link rel="stylesheet" href="/assets/inscricao.css?v=20261130f">
+<link rel="stylesheet" href="/assets/style.css?v=20261205f">
+<link rel="stylesheet" href="/assets/inscricao.css?v=20261205f">
 <script>window.SITE={"whats": "5555999667533", "webhook": "https://script.google.com/macros/s/AKfycbzFrYUtZxErYMymW4QclTuskwi1Y2lqFexPEHsgpSUr24gt7wZSvq0X_4BsE8l1l560/exec"};</script>
 </head>
 <body class="pag-inscricao">
@@ -71,9 +71,9 @@
         <div class="campo largo"><label for="f-nome">Nome completo</label>
       <input id="f-nome" name="nome" type="text" required autocomplete="name" placeholder="Seu nome completo"><span class="erro">Informe nome e sobrenome.</span></div>
         <div class="campo "><label for="f-cpf">CPF</label>
-      <input id="f-cpf" name="cpf" type="text" required inputmode="numeric" placeholder="000.000.000-00" data-cpf><span class="erro">CPF inválido.</span></div>
+      <input id="f-cpf" name="cpf" type="text" required inputmode="numeric" placeholder="000.000.000-00" data-cpf><small class="dica">Estrangeiro sem CPF? Pode deixar em branco.</small><span class="erro">CPF inválido.</span></div>
         <div class="campo "><label for="f-rg">RG</label>
-      <input id="f-rg" name="rg" type="text" required inputmode="numeric" placeholder="Número do RG"><span class="erro">Campo obrigatório.</span></div>
+      <input id="f-rg" name="rg" type="text" required placeholder="Número do documento"><span class="erro">Campo obrigatório.</span></div>
         <div class="campo "><label for="f-nascimento">Data de nascimento</label>
       <input id="f-nascimento" name="nascimento" type="text" required inputmode="numeric" placeholder="dd/mm/aaaa" data-data><span class="erro">Data inválida.</span></div>
         <div class="campo "><label for="f-sexo">Sexo</label>
@@ -86,8 +86,10 @@
       <select id="f-nacionalidade" name="nacionalidade" required><option value="">Selecione…</option><option selected>Brasileira</option><option>Estrangeira</option></select><span class="erro">Escolha uma opção.</span></div>
         <div class="campo "><label for="f-cidade_nascimento">Cidade onde nasceu</label>
       <input id="f-cidade_nascimento" name="cidade_nascimento" type="text" required placeholder="Ex.: São Francisco de Assis"><span class="erro">Campo obrigatório.</span></div>
-        <div class="campo "><label for="f-uf_nascimento">Estado onde nasceu</label>
+        <div class="campo so-br-nasc"><label for="f-uf_nascimento">Estado onde nasceu</label>
       <select id="f-uf_nascimento" name="uf_nascimento" required><option value="">Selecione…</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option selected>RS</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select><span class="erro">Escolha uma opção.</span></div>
+        <div class="campo so-ext-nasc oculto"><label for="f-pais_nascimento">País onde nasceu</label>
+      <input id="f-pais_nascimento" name="pais_nascimento" type="text" required placeholder="Ex.: Portugal"><span class="erro">Campo obrigatório.</span></div>
         <div class="campo largo"><label for="f-nome_mae">Nome da mãe</label>
       <input id="f-nome_mae" name="nome_mae" type="text" required placeholder="Nome completo da mãe"><span class="erro">Campo obrigatório.</span></div>
         <div class="campo largo"><label for="f-nome_pai">Nome do pai <small>(opcional)</small></label>
@@ -102,24 +104,32 @@
     <fieldset class="etapa" data-etapa="3">
       <legend>Contato e endereço</legend>
       <div class="grade-campos">
+        <div class="campo "><label for="f-pais">País onde você mora</label>
+      <select id="f-pais" name="pais" required><option value="">Selecione…</option><option selected>Brasil</option><option>Portugal</option><option>Estados Unidos</option><option>Japão</option><option>Reino Unido</option><option>Espanha</option><option>Itália</option><option>Alemanha</option><option>Irlanda</option><option>França</option><option>Suíça</option><option>Bélgica</option><option>Países Baixos</option><option>Canadá</option><option>Austrália</option><option>Argentina</option><option>Paraguai</option><option>Uruguai</option><option>Chile</option><option>Bolívia</option><option>Angola</option><option>Moçambique</option><option>Outro país</option></select><span class="erro">Escolha uma opção.</span></div>
+        <div class="campo so-outro-pais oculto"><label for="f-pais_outro">Qual país?</label>
+      <input id="f-pais_outro" name="pais_outro" type="text" required placeholder="Nome do país"><span class="erro">Campo obrigatório.</span></div>
         <div class="campo "><label for="f-celular">WhatsApp</label>
-      <input id="f-celular" name="celular" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(55) 99999-9999"><span class="erro">Informe o celular com DDD.</span></div>
+      <input id="f-celular" name="celular" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(55) 99999-9999"><small class="dica">Mora fora do Brasil? Comece com + e o código do país.</small><span class="erro">Informe o número com DDD. Fora do Brasil, comece com + e o código do país.</span></div>
         <div class="campo "><label for="f-email">E-mail</label>
       <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="seu@email.com"><small class="dica">O acesso ao portal do aluno chega neste e-mail.</small><span class="erro">E-mail inválido.</span></div>
-        <div class="campo "><label for="f-cep">CEP</label>
+        <div class="campo so-br-end"><label for="f-cep">CEP</label>
       <input id="f-cep" name="cep" type="text" required inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" data-cep><small class="dica">Preenchemos o endereço pelo CEP.</small><span class="erro">CEP inválido.</span></div>
+        <div class="campo so-ext-end oculto"><label for="f-codigo_postal">Código postal <small>(opcional)</small></label>
+      <input id="f-codigo_postal" name="codigo_postal" type="text" autocomplete="postal-code"><span class="erro">Campo obrigatório.</span></div>
         <div class="campo largo"><label for="f-endereco">Rua / logradouro</label>
       <input id="f-endereco" name="endereco" type="text" required autocomplete="address-line1"><span class="erro">Campo obrigatório.</span></div>
         <div class="campo "><label for="f-numero">Número</label>
       <input id="f-numero" name="numero" type="text" required inputmode="numeric" placeholder="Ou S/N"><span class="erro">Campo obrigatório.</span></div>
         <div class="campo "><label for="f-complemento">Complemento <small>(opcional)</small></label>
       <input id="f-complemento" name="complemento" type="text" placeholder="Apto, bloco, casa…"><span class="erro">Campo obrigatório.</span></div>
-        <div class="campo "><label for="f-bairro">Bairro</label>
+        <div class="campo so-br-end"><label for="f-bairro">Bairro</label>
       <input id="f-bairro" name="bairro" type="text" required ><span class="erro">Campo obrigatório.</span></div>
         <div class="campo "><label for="f-cidade">Cidade</label>
       <input id="f-cidade" name="cidade" type="text" required ><span class="erro">Campo obrigatório.</span></div>
-        <div class="campo "><label for="f-uf">Estado</label>
+        <div class="campo so-br-end"><label for="f-uf">Estado</label>
       <select id="f-uf" name="uf" required><option value="">Selecione…</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option selected>RS</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select><span class="erro">Escolha uma opção.</span></div>
+        <div class="campo so-ext-end oculto"><label for="f-estado_provincia">Estado / província / região <small>(opcional)</small></label>
+      <input id="f-estado_provincia" name="estado_provincia" type="text" ><span class="erro">Campo obrigatório.</span></div>
       </div>
       <div class="bloco-responsavel" hidden>
         <h3>Responsável legal</h3>
@@ -132,7 +142,7 @@
           <div class="campo "><label for="f-resp_parentesco">Parentesco</label>
       <select id="f-resp_parentesco" name="resp_parentesco" required><option value="">Selecione…</option><option>Mãe</option><option>Pai</option><option>Avó/Avô</option><option>Tia/Tio</option><option>Outro</option></select><span class="erro">Escolha uma opção.</span></div>
           <div class="campo "><label for="f-resp_celular">Celular do responsável</label>
-      <input id="f-resp_celular" name="resp_celular" type="tel" required inputmode="tel" placeholder="(55) 99999-9999"><span class="erro">Informe o celular com DDD.</span></div>
+      <input id="f-resp_celular" name="resp_celular" type="tel" required inputmode="tel" placeholder="(55) 99999-9999"><small class="dica">Mora fora do Brasil? Comece com + e o código do país.</small><span class="erro">Informe o número com DDD. Fora do Brasil, comece com + e o código do país.</span></div>
         </div>
       </div>
     </fieldset>
@@ -141,6 +151,7 @@
       <legend>Pagamento</legend>
       <div class="aviso-pagamento"><p class="aviso-titulo">Para liberar o seu curso</p>
       <p>Na graduação <strong>não há taxa de matrícula</strong>. Para liberar o curso, você paga a <strong>primeira mensalidade do seu semestre</strong>.</p><p class="dica">O polo te envia a cobrança da primeira mensalidade pelo WhatsApp.</p></div>
+      <p class="dica so-ext-end oculto" style="margin:0 0 14px">Mora fora do Brasil? O nosso consultor combina com você no WhatsApp a melhor forma de pagamento.</p>
       <h3>Parcelas do curso</h3>
       <p class="sub">Boleto em até 20x ou cartão de crédito em até 12x sem juros. O primeiro vencimento é sempre
         30 dias depois da inscrição, e o polo confirma os valores com você no WhatsApp.</p>
@@ -179,6 +190,6 @@
   </div>
   <p class="ins-ajuda">Ficou com dúvida? <a href="https://wa.me/5555999667533" target="_blank" rel="noopener">Chame o polo no WhatsApp (55) 99966-7533</a></p>
 </main>
-<script src="/assets/inscricao.js?v=20261130f" defer></script>
+<script src="/assets/inscricao.js?v=20261205f" defer></script>
 </body>
 </html>
